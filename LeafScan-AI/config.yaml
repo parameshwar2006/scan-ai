@@ -1,0 +1,38 @@
+project:
+  name: LeafScan AI
+  seed: 42
+
+data:
+  raw_dir: datasets/raw
+  processed_dir: datasets/processed
+  splits_dir: datasets/splits
+  img_size: [224, 224]
+  min_images_per_class: 30
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+training:
+  architectures:
+    - mobilenet_v3
+    - efficientnet_b0
+    - resnet50
+    - custom_cnn
+  batch_size: 32          # Reduce to 16 if training on 8GB RAM CPU
+  epochs_head: 8
+  epochs_finetune: 12
+  lr_head: 0.001
+  lr_finetune: 0.0001
+  early_stopping_patience: 4
+  reduce_lr_patience: 2
+
+evaluation:
+  output_dir: evaluation
+  confidence_threshold: 0.65
+  benchmark_runs: 50
+
+export:
+  models_dir: models
+  saved_model_dir: models/saved_model
+  keras_path: models/leafscan_model.keras
+  tflite_path: models/leafscan_model.tflite
+  quantization: fp16

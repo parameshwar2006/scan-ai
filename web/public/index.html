@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeafScan AI – Smart Plant Health Detector</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="logo-badge">🌿</span>
+        <div>
+          <h1 id="t-app-name">LeafScan AI</h1>
+          <p id="t-tagline" class="subtitle">Scan. Detect. Protect.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="backend-pill" class="status-pill grey">Checking AI...</span>
+        <button id="btn-assistant-top" class="icon-btn" title="AI Plant Assistant">🤖</button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main id="main-content" class="main-content">
+      <!-- HOME -->
+      <section id="view-home" class="view active">
+        <div class="hero-card">
+          <span class="hero-kicker" id="user-greeting">Hello, Guest Gardener</span>
+          <h2>Check Your Plant Health in Seconds</h2>
+          <p class="hero-desc">Point your camera at a plant leaf or upload an image for real-time leaf detection, quality screening, and disease analysis.</p>
+          <div class="hero-actions">
+            <button id="btn-home-scan" class="btn btn-light">📷 <span id="t-scan-leaf">Scan Leaf</span></button>
+            <label class="btn btn-outline-light">
+              🖼️ <span id="t-upload-image">Upload Image</span>
+              <input id="home-file-input" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <h3 class="section-title" id="t-health-stats">Plant Health Statistics</h3>
+        <div class="stats-grid">
+          <div class="stat-card green"><strong id="stat-green">0</strong><span>GREEN Healthy</span></div>
+          <div class="stat-card orange"><strong id="stat-orange">0</strong><span>ORANGE Possible</span></div>
+          <div class="stat-card red"><strong id="stat-red">0</strong><span>RED Unhealthy</span></div>
+          <div class="stat-card grey"><strong id="stat-grey">0</strong><span>GREY Unknown</span></div>
+        </div>
+
+        <h3 class="section-title" id="t-recent-scans">Recent Scans</h3>
+        <div id="recent-scans-list" class="card-list"></div>
+
+        <h3 class="section-title" id="t-supported-plants">Supported Plants</h3>
+        <div id="supported-plants-chips" class="chips-wrap"></div>
+      </section>
+
+      <!-- SCANNER -->
+      <section id="view-scan" class="view">
+        <div class="scanner-box">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <canvas id="frame-canvas" hidden></canvas>
+          <div class="scan-overlay">
+            <div id="scan-frame" class="scan-frame">
+              <div class="scan-line"></div>
+            </div>
+            <div id="scan-guidance" class="scan-guidance">Position the leaf inside the scanning area.</div>
+          </div>
+        </div>
+        <div class="scanner-controls">
+          <select id="sel-scan-plant" title="Optional plant species">
+            <option value="">Auto / Visual Check Only</option>
+          </select>
+          <label class="toggle-chip"><input type="checkbox" id="chk-auto-capture" checked /> Auto-Capture</label>
+          <label class="toggle-chip"><input type="checkbox" id="chk-multi-leaf" /> Multi-Leaf</label>
+          <button id="btn-start-cam" class="btn btn-secondary">Start Camera</button>
+          <button id="btn-capture" class="btn btn-primary">Capture & Analyze</button>
+          <label class="btn btn-secondary">
+            Upload
+            <input id="scan-file-input" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+        <div id="quality-readout" class="card muted-card"></div>
+      </section>
+
+      <!-- ANALYSIS RESULT -->
+      <section id="view-result" class="view">
+        <button id="btn-back-from-result" class="btn btn-secondary">← Back</button>
+        <div id="result-container"></div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="view-history" class="view">
+        <div class="toolbar">
+          <input id="history-search" type="search" placeholder="Search plant or disease..." />
+          <select id="history-filter">
+            <option value="ALL">All Statuses</option>
+            <option value="GREEN">GREEN – Healthy</option>
+            <option value="ORANGE">ORANGE – Possible</option>
+            <option value="RED">RED – Unhealthy</option>
+            <option value="GREY">GREY – Unknown</option>
+          </select>
+        </div>
+        <div id="history-list" class="card-list"></div>
+      </section>
+
+      <!-- LIBRARY -->
+      <section id="view-library" class="view">
+        <div class="tabs">
+          <button class="tab-btn active" data-lib-tab="diseases">Diseases</button>
+          <button class="tab-btn" data-lib-tab="plants">Supported Plants & Edibility</button>
+        </div>
+        <div id="library-content" class="card-list"></div>
+      </section>
+
+      <!-- ASSISTANT -->
+      <section id="view-assistant" class="view">
+        <div class="card">
+          <h3>AI Plant Assistant</h3>
+          <p class="muted">Grounded in verified agricultural & botanical reference data. Never prescribes unverified chemical dosages.</p>
+          <div id="chat-messages" class="chat-box"></div>
+          <div class="chat-input-row">
+            <input id="chat-input" type="text" placeholder="Ask about plant diseases, care, or edibility..." />
+            <button id="btn-chat-send" class="btn btn-primary">Send</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE & SETTINGS -->
+      <section id="view-profile" class="view">
+        <div class="card">
+          <h3>Profile & Settings</h3>
+          <div class="setting-row">
+            <label for="sel-language">Language</label>
+            <select id="sel-language">
+              <option value="en">English</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="chk-dark-mode">Dark Mode</label>
+            <input id="chk-dark-mode" type="checkbox" />
+          </div>
+          <div class="setting-row">
+            <label for="rng-threshold">AI Confidence Threshold: <span id="lbl-threshold">65%</span></label>
+            <input id="rng-threshold" type="range" min="40" max="90" step="5" value="65" />
+          </div>
+          <div class="setting-row">
+            <button id="btn-clear-data" class="btn btn-danger">Delete All Local Scan History</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Privacy & Model Notice</h4>
+          <p class="muted">Camera frames are processed locally in your browser for blur, lighting, and leaf-presence checks. Images are only sent to your configured FastAPI backend when you capture or upload a leaf. Camera analysis never confirms human edibility or food safety.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="home">🏠<span id="t-nav-home">Home</span></button>
+      <button class="nav-btn" data-view="history">🕒<span id="t-nav-history">History</span></button>
+      <button class="nav-btn nav-scan" data-view="scan">📷<span id="t-nav-scan">Scan</span></button>
+      <button class="nav-btn" data-view="library">📚<span id="t-nav-library">Library</span></button>
+      <button class="nav-btn" data-view="profile">👤<span id="t-nav-profile">Profile</span></button>
+    </nav>
+  </div>
+
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
