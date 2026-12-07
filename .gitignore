@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.zip
+LeafScan-AI/datasets/raw/
+LeafScan-AI/datasets/processed/
+LeafScan-AI/datasets/splits/
+LeafScan-AI/models/checkpoints/*.keras
+backend/.venv/
+backend/data/
+.env
