@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "buildCommand": "",
+  "outputDirectory": "web/public",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
